@@ -31,8 +31,8 @@ const RegisterPage = () => {
 
     const handleGoogleSuccess = async (credentialResponse) => {
         try {
-            const response = await axiosClient.post('/api/auth/google/', {
-                access_token: credentialResponse.credential,
+            const response = await axiosClient.post('/api/auth/google/token/', {
+                id_token: credentialResponse.credential,
             });
             localStorage.setItem('access_token', response.data.access_token);
             window.location.href = '/dashboard';

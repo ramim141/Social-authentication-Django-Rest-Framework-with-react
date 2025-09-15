@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
 from datetime import timedelta
+import os
+from dotenv import load_dotenv
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -28,6 +30,9 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+
+# Load environment variables from a .env file if present
+load_dotenv()
 
 # Application definition
 
@@ -91,6 +96,19 @@ AUTHENTICATION_BACKENDS = (
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(hours=2),
     'AUTH_HEADER_TYPES': ('Bearer',),
+}
+
+# Configure social providers so Allauth doesn't require a DB SocialApp
+SOCIALACCOUNT_PROVIDERS = {
+    'google': {
+        'APP': {
+            'client_id': os.getenv('GOOGLE_CLIENT_ID', ''),
+            'secret': os.getenv('GOOGLE_CLIENT_SECRET', ''),
+            'key': ''
+        },
+        'SCOPE': ['profile', 'email'],
+        'AUTH_PARAMS': {'access_type': 'online'},
+    },
 }
 
 CORS_ALLOWED_ORIGINS = [
